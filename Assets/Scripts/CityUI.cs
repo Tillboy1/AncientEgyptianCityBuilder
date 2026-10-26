@@ -47,4 +47,9 @@ public class CityUI : MonoBehaviour
     {
 
     }
+
+    public void EconamyInstansing(int ScreenClicked)
+    {
+
+    }
 }
