@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,6 +9,12 @@ public class CityUI : MonoBehaviour
     public GameObject SelectionInstPoint;
     public GameObject EconomyInstPoint;
 
+    [Header("Screens")]
+    public bool PrimaryMenuOpen;
+    public bool InfoScreenOpen;
+    public bool SubScreenOpen;
+
+    [Header("Building")]
     public GameObject SelectedBuilding;
     public bool BuildingActive;
     public bool Interact;
@@ -38,12 +45,23 @@ public class CityUI : MonoBehaviour
 
     public void OpenSectionScreen(int ScreenClicked)
     {
+        if(SelectionInstPoint.transform.childCount > 0)
+        {
+            Destroy(SelectionInstPoint.transform.GetChild(0).gameObject);
+        }
 
+        var GO = Instantiate(SectionScreens[ScreenClicked], SelectionInstPoint.transform);
+        GO.GetComponent<Selectorextender>().CityUI = this.GetComponent<CityUI>();
     }
-
     public void EconamyInstansing(int ScreenClicked)
     {
 
+        if (EconomyInstPoint.transform.childCount > 0)
+        {
+            Destroy(EconomyInstPoint.transform.GetChild(0).gameObject);
+        }
+
+        Instantiate(EconomyScreens[ScreenClicked], EconomyInstPoint.transform);
     }
     public void BuildingSelection(GameObject GO)
     {
