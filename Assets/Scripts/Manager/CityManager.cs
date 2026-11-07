@@ -5,12 +5,16 @@ public class CityManager : MonoBehaviour
     [Header("Basics")]
     public string CityName;
     public int Population;
+    public int MaxPopulation;
     public int Money;
     public int Happiness;
     public int MaxHappiness;
 
+    [Header("Money")]
     public int Profit;
     public int Expendatures;
+
+    public int MoneyChange;
 
     [Header("Playspeed")]
     public bool IsPlaying;
@@ -36,13 +40,23 @@ public class CityManager : MonoBehaviour
     public int FoodMax;
 
     [Header("Demands")]
-    public int DemandForHouses;
-    public int DemandForStores;
-    public int DemandForIndustry;
+    public float DemandForHouses;
+    public float DemandForStores;
+    public float DemandForIndustry;
 
     public int HousesAvalable;
     public int StoresAvalable;
     public int IndustryAvalable;
+
+    public int StoresTaken;
+    public int IndustryTaken;
+
+    public int JobsAvalable;
+    public int jobsTaken;
+
+    public int PopulationAvalablity;
+    public int ShopsAvalablity;
+    public int IndustryAvalablity;
 
     void Start()
     {
@@ -78,5 +92,42 @@ public class CityManager : MonoBehaviour
         }
 
         Debug.Log(PlaySpeed);
+    }
+
+    public void AddBuilding(GameObject GO)
+    {
+
+    }
+
+    public void RemoveBuilding(GameObject GO)
+    {
+
+
+        Destroy(GO);
+    }
+
+    public void CheckDemands()
+    {
+        PopulationAvalablity = (int) ((MaxPopulation - Population) / 2);
+        ShopsAvalablity = (int) ((StoresAvalable - StoresTaken) / 2);
+        IndustryAvalablity = (int)((IndustryAvalable - IndustryTaken) / 2);
+        #region Housing
+        if ((Population >= PopulationAvalablity) && (PopulationAvalablity < MaxPopulation))
+        {
+            DemandForHouses = 0.8f;
+        }
+        else if(Population == MaxPopulation)
+        {
+            DemandForHouses = 1;
+        }
+        if(Population < PopulationAvalablity)
+        {
+            DemandForHouses = 0f;
+        }
+        #endregion
+        #region Shops
+        #endregion
+        #region industry
+        #endregion
     }
 }
