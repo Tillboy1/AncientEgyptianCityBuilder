@@ -8,6 +8,7 @@ public class CityUI : MonoBehaviour
     public GameObject[] EconomyScreens;
     public GameObject SelectionInstPoint;
     public GameObject EconomyInstPoint;
+    public GameObject MainMenu;
 
     [Header("Screens")]
     public bool PrimaryMenuOpen;
@@ -40,6 +41,31 @@ public class CityUI : MonoBehaviour
     public void InputInteract(InputAction.CallbackContext context)
     {
         Interact = true;
+    }
+    public void InputEsc(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            if (SubScreenOpen)
+            {
+                if (InfoScreenOpen)
+                {
+                    InfoScreenOpen = false;
+                }
+                else
+                {
+                    SubScreenOpen = false;
+                }
+            }
+            else if (InfoScreenOpen)
+            {
+                InfoScreenOpen = false;
+            }
+            else
+            {
+
+            }
+        }
     }
 
 
