@@ -8,12 +8,16 @@ public class CityUI : MonoBehaviour
     public GameObject[] EconomyScreens;
     public GameObject SelectionInstPoint;
     public GameObject EconomyInstPoint;
-    public GameObject MainMenu;
 
     [Header("Screens")]
     public bool PrimaryMenuOpen;
     public bool InfoScreenOpen;
     public bool SubScreenOpen;
+
+    public GameObject PrimaryMenu;
+    public GameObject infoButton;
+    public GameObject InfoScreen;
+    public GameObject SubScreen;
 
     [Header("Building")]
     public GameObject SelectedBuilding;
@@ -38,46 +42,77 @@ public class CityUI : MonoBehaviour
         }
     }
 
+    #region Inputs
     public void InputInteract(InputAction.CallbackContext context)
     {
         Interact = true;
     }
-    public void InputEsc(InputAction.CallbackContext context)
+    public void Escape(InputAction.CallbackContext context)
     {
         if (context.performed)
         {
+
             if (SubScreenOpen)
             {
+                Debug.Log(1);
                 if (InfoScreenOpen)
                 {
+                    infoButton.SetActive(true);
+                    InfoScreen.SetActive(false);
                     InfoScreenOpen = false;
                 }
                 else
                 {
+                    SubScreen.SetActive(false);
                     SubScreenOpen = false;
                 }
             }
             else if (InfoScreenOpen)
             {
+                Debug.Log(2);
+                infoButton.SetActive(true);
+                InfoScreen.SetActive(false);
                 InfoScreenOpen = false;
+            }
+            else if (PrimaryMenuOpen)
+            {
+                Debug.Log(3);
+                PrimaryMenu.gameObject.SetActive(false);
+                PrimaryMenuOpen = false;
             }
             else
             {
-
+                Debug.Log(4);
+                PrimaryMenu.gameObject.SetActive(true);
+                PrimaryMenuOpen = true;
             }
         }
     }
 
-
+    public void InfoBtn()
+    {
+        InfoScreen.SetActive(true);
+        infoButton.SetActive(false);
+        InfoScreenOpen = true;
+    }
+    public void ClosePrimaryMenu()
+    {
+        PrimaryMenu.gameObject.SetActive(false);
+        PrimaryMenuOpen = false;
+    }
+    #endregion
+    #region instanciating
     public void OpenSectionScreen(int ScreenClicked)
     {
-        if(SelectionInstPoint.transform.childCount > 0)
+        if (SelectionInstPoint.transform.childCount > 0)
         {
             Destroy(SelectionInstPoint.transform.GetChild(0).gameObject);
         }
 
         var GO = Instantiate(SectionScreens[ScreenClicked], SelectionInstPoint.transform);
         GO.GetComponent<Selectorextender>().CityUI = this.GetComponent<CityUI>();
+        SubScreen = GO;
+        SubScreenOpen = true;
     }
     public void EconamyInstansing(int ScreenClicked)
     {
@@ -89,6 +124,7 @@ public class CityUI : MonoBehaviour
 
         Instantiate(EconomyScreens[ScreenClicked], EconomyInstPoint.transform);
     }
+    #endregion
     public void BuildingSelection(GameObject GO)
     {
         BuildingActive = true;
