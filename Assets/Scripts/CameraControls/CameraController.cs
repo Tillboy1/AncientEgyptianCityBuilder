@@ -68,12 +68,12 @@ public class CameraController : MonoBehaviour
 
         if(DesiredHight - rb.position.y < 0.2f)
         {
-            Debug.Log(DesiredHight + "-" + rb.position.y + "<" + 0.2f);
+            //Debug.Log(DesiredHight + "-" + rb.position.y + "<" + 0.2f);
             rb.position = new Vector3(rb.position.x, DesiredHight, rb.position.z);
         }
         else if (rb.position.y - DesiredHight < 0.2f)
         {
-            Debug.Log(rb.position.y + "-" + DesiredHight + "<" + 0.2f);
+            //Debug.Log(rb.position.y + "-" + DesiredHight + "<" + 0.2f);
             rb.position = new Vector3(rb.position.x, DesiredHight, rb.position.z);
         }
 

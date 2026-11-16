@@ -21,14 +21,18 @@ public class CityUI : MonoBehaviour
 
     [Header("Building")]
     public GameObject SelectedBuilding;
-    public bool BuildingActive;
-    public bool Interact;
+    public bool BuildingActive = false;
+    public bool BulldozingActive = false;
+    public bool Interact = false;
 
     public CityManager CityManager;
     [Header("Possible GameOrganiser Stuff")]
     public bool IsPlaying;
     public int PlaySpeed = 1;
 
+
+    [Header("Mouse")]
+    public Vector2 MousePos;
 
     void Start()
     {
@@ -40,12 +44,33 @@ public class CityUI : MonoBehaviour
         {
             BuildingMode();
         }
+        else if (Interact && BulldozingActive)
+        {
+
+        }
     }
 
     #region Inputs
+
+    public void MouseMovement(InputAction.CallbackContext context)
+    {
+        MousePos = context.ReadValue<Vector2>();
+    }
     public void InputInteract(InputAction.CallbackContext context)
     {
-        Interact = true;
+        if (context.performed)
+        {
+            Debug.Log("LeftClicked");
+
+            Interact = true;
+
+            Ray CameraRay = Camera.main.ScreenPointToRay(MousePos);
+
+            if (Physics.Raycast(CameraRay, out RaycastHit hit))
+            {
+                Debug.Log(hit.collider.gameObject.name + "was hit");
+            }
+        }
     }
     public void Escape(InputAction.CallbackContext context)
     {
@@ -87,6 +112,11 @@ public class CityUI : MonoBehaviour
                 PrimaryMenuOpen = true;
             }
         }
+    }
+
+    public void Bulldoze(InputAction.CallbackContext context)
+    {
+        BulldozingActive = true;
     }
 
     public void InfoBtn()
@@ -138,5 +168,10 @@ public class CityUI : MonoBehaviour
     public void BuildingMode()
     {
         Interact = false; BuildingActive = false;
+    }
+
+    public void BulldozingMode()
+    {
+
     }
 }
