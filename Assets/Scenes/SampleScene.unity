@@ -1613,7 +1613,19 @@ MonoBehaviour:
     m_ActionId: 6b444451-8a00-4d00-a97e-f47457f736a8
     m_ActionName: 'Player/Look[/Mouse/delta]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1325042118}
+        m_TargetAssemblyTypeName: CityUI, Assembly-CSharp
+        m_MethodName: InputInteract
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 852140f2-7766-474d-8707-702459ba45f3
     m_ActionName: 'Player/Interact[/Keyboard/e]'
   - m_PersistentCalls:
@@ -1684,6 +1696,22 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 97d36022-62fe-406f-bb1c-09fb486f113b
     m_ActionName: 'Player/Bulldoze[/Keyboard/b]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1325042118}
+        m_TargetAssemblyTypeName: CityUI, Assembly-CSharp
+        m_MethodName: MouseMovement
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: f5b9b8df-9fbc-46fc-9b09-a96fe9aa64fc
+    m_ActionName: 'Player/MousePos[/Mouse/position]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: Player
@@ -6319,10 +6347,12 @@ MonoBehaviour:
   SubScreen: {fileID: 0}
   SelectedBuilding: {fileID: 0}
   BuildingActive: 0
+  BulldozingActive: 0
   Interact: 0
   CityManager: {fileID: 0}
   IsPlaying: 0
   PlaySpeed: 1
+  MousePos: {x: 0, y: 0}
 --- !u!1 &1349054668
 GameObject:
   m_ObjectHideFlags: 0
