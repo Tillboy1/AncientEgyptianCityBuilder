@@ -1,4 +1,5 @@
 using Unity.VisualScripting;
+using UnityEditor.TerrainTools;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -46,7 +47,7 @@ public class CityUI : MonoBehaviour
         }
         else if (Interact && BulldozingActive)
         {
-
+            BulldozingMode();
         }
     }
 
@@ -63,21 +64,17 @@ public class CityUI : MonoBehaviour
             Debug.Log("LeftClicked");
 
             Interact = true;
-
-            Ray CameraRay = Camera.main.ScreenPointToRay(MousePos);
-
-            if (Physics.Raycast(CameraRay, out RaycastHit hit))
-            {
-                Debug.Log(hit.collider.gameObject.name + "was hit");
-            }
         }
     }
     public void Escape(InputAction.CallbackContext context)
     {
         if (context.performed)
         {
-
-            if (SubScreenOpen)
+            if (BulldozingActive)
+            {
+                BulldozingActive = false;
+            }
+            else if (SubScreenOpen)
             {
                 Debug.Log(1);
                 if (InfoScreenOpen)
@@ -116,7 +113,14 @@ public class CityUI : MonoBehaviour
 
     public void Bulldoze(InputAction.CallbackContext context)
     {
-        BulldozingActive = true;
+        if (BulldozingActive)
+        {
+            BulldozingActive = false;
+        }
+        else
+        {
+            BulldozingActive = true;
+        }
     }
 
     public void InfoBtn()
@@ -172,6 +176,19 @@ public class CityUI : MonoBehaviour
 
     public void BulldozingMode()
     {
+        Ray CameraRay = Camera.main.ScreenPointToRay(MousePos);
 
+        if (Physics.Raycast(CameraRay, out RaycastHit hit))
+        {
+            //Debug.Log(hit.collider.gameObject.name + "was hit");
+            //Debug.DrawLine(CameraRay.origin, hit.point, Color.red, 5f);
+
+            if (hit.collider.GetComponent<BaseBuilding>())
+            {
+                Destroy(hit.collider.gameObject);
+            }
+        }
+
+        Interact = false;
     }
 }
