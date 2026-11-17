@@ -22,6 +22,12 @@ public class CityUI : MonoBehaviour
 
     [Header("Building")]
     public GameObject SelectedBuilding;
+    public GameObject WorldObj;
+    public GameObject PhantomHolder;
+
+    public Material PhantomMatPos;
+    public Material PhantomMatNeg;
+
     public bool BuildingActive = false;
     public bool BulldozingActive = false;
     public bool Interact = false;
@@ -48,6 +54,11 @@ public class CityUI : MonoBehaviour
         else if (Interact && BulldozingActive)
         {
             BulldozingMode();
+        }
+
+        if (!Interact && BuildingActive)
+        {
+            PhantomBuild();
         }
     }
 
@@ -171,9 +182,48 @@ public class CityUI : MonoBehaviour
     }
     public void BuildingMode()
     {
+
+        Ray CameraRay = Camera.main.ScreenPointToRay(MousePos);
+
+        if (Physics.Raycast(CameraRay, out RaycastHit hit))
+        {
+            //Debug.Log(hit.collider.gameObject.name + "was hit");
+            //Debug.DrawLine(CameraRay.origin, hit.point, Color.red, 5f);
+
+            if (SelectedBuilding != null)
+            {
+                var OBJ = Instantiate(SelectedBuilding, hit.point, Quaternion.identity, WorldObj.transform);
+            }
+            else
+            {
+                Debug.Log("no selected building despite in buildmode");
+            }
+        }
+
         Interact = false; BuildingActive = false;
     }
+    public void PhantomBuild()
+    {
+        Ray CameraRay = Camera.main.ScreenPointToRay(MousePos);
 
+        if (Physics.Raycast(CameraRay, out RaycastHit hit))
+        {
+            if (PhantomHolder.transform.childCount == 0)
+            {
+                GameObject OBJ = Instantiate(SelectedBuilding, hit.point, Quaternion.identity, PhantomHolder.transform);
+
+                OBJ.GetComponent<BaseBuilding>().enabled = false;
+                OBJ.GetComponent<Renderer>().material = PhantomMatPos;
+            }
+            else if (PhantomHolder.transform.GetChild(0).gameObject != SelectedBuilding)
+            {
+                Destroy(PhantomHolder.transform.GetChild(0).gameObject);
+
+                var OBJ = Instantiate(SelectedBuilding, hit.point, Quaternion.identity, PhantomHolder.transform);
+            }
+                PhantomHolder.transform.GetChild(0).gameObject.transform.position = new Vector3(hit.point.x, hit.point.y, hit.point.z);
+        }
+    }
     public void BulldozingMode()
     {
         Ray CameraRay = Camera.main.ScreenPointToRay(MousePos);
