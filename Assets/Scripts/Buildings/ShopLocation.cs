@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ShopLocation : MonoBehaviour
+public class ShopLocation : BaseBuilding
 {
     public Shoptype GoodsToSell;
     public int Profitmargines;

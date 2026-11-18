@@ -7,8 +7,20 @@ public class BaseBuilding : MonoBehaviour
     public int CartsMax;
     public int CartsCurrent;
 
+    public bool InBuildMode;
+    public bool BuildIsClear = true;
+    public GameObject Ground;
+
     [Header("Happyness")]
     public int happynessScrore;
 
     public int CostOfUpKeep;
+
+    public void OnCollisionEnter(Collision collision)
+    {
+        if(collision.gameObject != Ground)
+        {
+            BuildIsClear = false;
+        }
+    }
 }
