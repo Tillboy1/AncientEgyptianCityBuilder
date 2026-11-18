@@ -5561,7 +5561,7 @@ GameObject:
   - component: {fileID: 1168723010}
   - component: {fileID: 1168723009}
   - component: {fileID: 1168723008}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6481,8 +6481,16 @@ MonoBehaviour:
   SelectedBuilding: {fileID: 0}
   WorldObj: {fileID: 983554208}
   PhantomHolder: {fileID: 686242277}
+  LastPhantomPos: {x: 0, y: 0, z: 0}
+  totalBuildingIds: 0
+  phantomID: 0
   PhantomMatPos: {fileID: 2100000, guid: 83f35e34229100641ab23ae662ea5c80, type: 2}
   PhantomMatNeg: {fileID: 2100000, guid: 1e6942c8e7e839047b4c6cca5a1a215f, type: 2}
+  PhantomObj: {fileID: 0}
+  GroundMask:
+    serializedVersion: 2
+    m_Bits: 64
+  Ground: {fileID: 1168723006}
   BuildingActive: 0
   BulldozingActive: 0
   Interact: 0

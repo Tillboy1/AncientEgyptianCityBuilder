@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class BaseBuilding : MonoBehaviour
 {
+    public int BuildingID;
+
     public int PeopleMax;
     public int PeopleCurrent;
     public int CartsMax;

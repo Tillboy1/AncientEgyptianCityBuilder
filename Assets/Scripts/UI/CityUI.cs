@@ -24,9 +24,15 @@ public class CityUI : MonoBehaviour
     public GameObject SelectedBuilding;
     public GameObject WorldObj;
     public GameObject PhantomHolder;
+    public Vector3 LastPhantomPos;
+
+    public int totalBuildingIds;
+    public int phantomID;
 
     public Material PhantomMatPos;
     public Material PhantomMatNeg;
+    public GameObject PhantomObj = null;
+
     public LayerMask GroundMask;
     public GameObject Ground;
 
@@ -184,63 +190,70 @@ public class CityUI : MonoBehaviour
     }
     public void BuildingMode()
     {
+        //Debug.Log(hit.collider.gameObject.name + "was hit");
+        //Debug.DrawLine(CameraRay.origin, hit.point, Color.red, 5f);
 
-        Ray CameraRay = Camera.main.ScreenPointToRay(MousePos);
-
-        if (Physics.Raycast(CameraRay, out RaycastHit hit))
+        if(PhantomObj != null)
         {
-            //Debug.Log(hit.collider.gameObject.name + "was hit");
-            //Debug.DrawLine(CameraRay.origin, hit.point, Color.red, 5f);
-
-            if (SelectedBuilding != null)
+            if (PhantomObj.GetComponent<PhantomScript>().BuildIsClear)
             {
-                var OBJ = Instantiate(SelectedBuilding, hit.point, Quaternion.Euler(-90, 0, 0), WorldObj.transform);
+                if (SelectedBuilding != null)
+                {
+                    Instantiate(SelectedBuilding, LastPhantomPos, Quaternion.Euler(-90, 0, 0), WorldObj.transform);
+                }
+                else
+                {
+                    Debug.Log("no selected building despite in buildmode");
+                }
             }
             else
             {
-                Debug.Log("no selected building despite in buildmode");
+                Debug.Log("Not Clear");
             }
         }
+        
 
         if(PhantomHolder.transform.childCount != 0)
         {
-            Destroy(PhantomHolder.transform.GetChild(0));
+            Destroy(PhantomHolder.transform.GetChild(0).gameObject);
         }
 
         Interact = false; BuildingActive = false;
     }
     public void PhantomBuild()
     {
+        PhantomScript OPS = null;
+        Rigidbody Rb = null;
+
         Ray CameraRay = Camera.main.ScreenPointToRay(MousePos);
-        GameObject Obj = null;
 
         if (Physics.Raycast(CameraRay, out RaycastHit hit, 1000, GroundMask))
         {
             if (PhantomHolder.transform.childCount == 0)
             {
-                Obj = Instantiate(SelectedBuilding, hit.point, Quaternion.Euler(-90, 0, 0), PhantomHolder.transform); // Quaternion.identity
+                PhantomObj = Instantiate(SelectedBuilding, hit.point, Quaternion.Euler(-90, 0, 0), PhantomHolder.transform); // Quaternion.identity
+                totalBuildingIds++;
+                PhantomObj.GetComponent<BaseBuilding>().BuildingID = totalBuildingIds;
+                phantomID = totalBuildingIds;
+
+                PhantomObj.GetComponent<BaseBuilding>().enabled = false;
+                OPS = PhantomObj.AddComponent<PhantomScript>();
+                Rb = PhantomObj.AddComponent<Rigidbody>();
+
+                OPS.Ground = Ground;
+                OPS.PhantomMatPos = PhantomMatPos;
+                OPS.PhantomMatNeg = PhantomMatNeg;
+
+                Rb.useGravity = false;
+                Rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationY | RigidbodyConstraints.FreezeRotationZ;
             }
-            else if (PhantomHolder.transform.GetChild(0).gameObject != SelectedBuilding)
+            else if (PhantomHolder.transform.GetChild(0).GetComponent<BaseBuilding>().BuildingID != phantomID)
             {
                 Destroy(PhantomHolder.transform.GetChild(0).gameObject);
 
-                Obj = Instantiate(SelectedBuilding, hit.point, Quaternion.Euler(-90,0,0), PhantomHolder.transform);
+                PhantomObj = Instantiate(SelectedBuilding, hit.point, Quaternion.Euler(-90,0,0), PhantomHolder.transform);
             }
-            
-            Obj.GetComponent<BaseBuilding>().enabled = false;
-            PhantomScript OPS = Obj.AddComponent<PhantomScript>();
-            OPS.Ground = Ground;
-
-            if (OPS.BuildIsClear)
-            {
-                Obj.GetComponent<Renderer>().material = PhantomMatPos;
-            }
-            else
-            {
-                Obj.GetComponent<Renderer>().material = PhantomMatNeg;
-            }
-
-                PhantomHolder.transform.GetChild(0).gameObject.transform.position = new Vector3(hit.point.x, hit.point.y, hit.point.z);
+            LastPhantomPos = PhantomHolder.transform.GetChild(0).gameObject.transform.position = new Vector3(hit.point.x, hit.point.y, hit.point.z);
         }
     }
     public void BulldozingMode()
