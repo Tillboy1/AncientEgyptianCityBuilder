@@ -12,7 +12,6 @@ public class PhantomScript : MonoBehaviour
 
     public void Start()
     {
-        Debug.Log("start");
         CheckClear();
     }
     public void OnCollisionEnter(Collision collision)
@@ -21,7 +20,7 @@ public class PhantomScript : MonoBehaviour
         {
             if (collision.gameObject != Ground)
             {
-                Debug.Log(collision.gameObject.name + " is the way");
+                //Debug.Log(collision.gameObject.name + " is the way");
 
                 ObjectsInWay.Add(collision.gameObject);
                 BuildIsClear = false;
@@ -36,7 +35,6 @@ public class PhantomScript : MonoBehaviour
 
         if(ObjectsInWay.Count <= 0)
         {
-            Debug.Log("Build is clear");
             BuildIsClear = true;
         }
         CheckClear();
@@ -44,17 +42,13 @@ public class PhantomScript : MonoBehaviour
 
     public void CheckClear()
     {
-        Debug.Log("Check");
-
         if (BuildIsClear)
         {
             GetComponent<Renderer>().material = PhantomMatPos;
-            Debug.Log("Pos");
         }
         else
         {
             GetComponent<Renderer>().material = PhantomMatNeg;
-            Debug.Log("Neg");
         }
     }
 }

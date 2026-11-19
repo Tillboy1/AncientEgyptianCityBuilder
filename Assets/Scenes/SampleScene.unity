@@ -1757,6 +1757,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: f5b9b8df-9fbc-46fc-9b09-a96fe9aa64fc
     m_ActionName: 'Player/MousePos[/Mouse/position]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1325042118}
+        m_TargetAssemblyTypeName: CityUI, Assembly-CSharp
+        m_MethodName: Rotate
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 7a84d1a1-224b-482c-afb0-f5291f50e664
+    m_ActionName: 'Player/Rotate[/Keyboard/r]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: Player
@@ -6482,6 +6498,7 @@ MonoBehaviour:
   WorldObj: {fileID: 983554208}
   PhantomHolder: {fileID: 686242277}
   LastPhantomPos: {x: 0, y: 0, z: 0}
+  PhantomRotation: 0
   totalBuildingIds: 0
   phantomID: 0
   PhantomMatPos: {fileID: 2100000, guid: 83f35e34229100641ab23ae662ea5c80, type: 2}

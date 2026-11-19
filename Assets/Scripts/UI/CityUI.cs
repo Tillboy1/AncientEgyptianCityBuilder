@@ -25,6 +25,7 @@ public class CityUI : MonoBehaviour
     public GameObject WorldObj;
     public GameObject PhantomHolder;
     public Vector3 LastPhantomPos;
+    public int PhantomRotation;
 
     public int totalBuildingIds;
     public int phantomID;
@@ -141,6 +142,17 @@ public class CityUI : MonoBehaviour
             BulldozingActive = true;
         }
     }
+    public void Rotate(InputAction.CallbackContext context)
+    {
+        if(context.performed)
+        {
+            if (PhantomHolder.transform.childCount > 0)
+            {
+                PhantomRotation += 45;
+                PhantomHolder.transform.GetChild(0).transform.rotation = Quaternion.Euler(-90, PhantomRotation, PhantomHolder.transform.GetChild(0).transform.rotation.z);
+            }
+        }
+    }
 
     public void InfoBtn()
     {
@@ -199,7 +211,7 @@ public class CityUI : MonoBehaviour
             {
                 if (SelectedBuilding != null)
                 {
-                    Instantiate(SelectedBuilding, LastPhantomPos, Quaternion.Euler(-90, 0, 0), WorldObj.transform);
+                    Instantiate(SelectedBuilding, LastPhantomPos, Quaternion.Euler(-90, PhantomRotation, 0), WorldObj.transform);
                 }
                 else
                 {
