@@ -43,6 +43,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "Rotate",
+                    "type": "Button",
+                    "id": "7a84d1a1-224b-482c-afb0-f5291f50e664",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Bulldoze",
                     "type": "Button",
                     "id": "97d36022-62fe-406f-bb1c-09fb486f113b",
@@ -55,6 +64,15 @@
                     "name": "Menu",
                     "type": "Button",
                     "id": "9278d85a-4d0c-483a-9deb-bd1740cc91b4",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Pause",
+                    "type": "Button",
+                    "id": "a8dc550c-bdc2-4da8-8393-0aff8fd1d87b",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -79,9 +97,9 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Rotate",
+                    "name": "QA3",
                     "type": "Button",
-                    "id": "7a84d1a1-224b-482c-afb0-f5291f50e664",
+                    "id": "4d5599ca-dab1-4106-9a9a-b3dd057f1d83",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -322,6 +340,17 @@
                 },
                 {
                     "name": "",
+                    "id": "e76630c9-5a71-47f2-9e5a-3e10e9716231",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "QA3",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "0fae55e6-1e5c-4117-8970-c6d895e03f1c",
                     "path": "<Keyboard>/b",
                     "interactions": "",
@@ -350,6 +379,28 @@
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "Rotate",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "880d1e6c-3e73-4fa4-8c8d-357e0f0599c8",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5b94806a-f8ab-47cc-9c57-9d23928c405a",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

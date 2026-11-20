@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class CityManager : MonoBehaviour
 {
@@ -36,9 +37,9 @@ public class CityManager : MonoBehaviour
     public int FoodMax;
 
     [Header("Demands")]
-    public int DemandForHouses;
-    public int DemandForStores;
-    public int DemandForIndustry;
+    public float DemandForHouses;
+    public float DemandForStores;
+    public float DemandForIndustry;
 
     public int HousesAvalable;
     public int StoresAvalable;
@@ -72,11 +73,19 @@ public class CityManager : MonoBehaviour
         {
             PlaySpeed = 1;
         }
-        else
+        else if(IsPlaying)
         {
             PlaySpeed++;
         }
+        else
+        {
+            PlayPause();
+        }
 
         Debug.Log(PlaySpeed);
+    }
+    public void SpeedSet(int number)
+    {
+        PlaySpeed = number;
     }
 }

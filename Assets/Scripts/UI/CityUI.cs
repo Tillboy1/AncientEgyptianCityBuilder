@@ -1,10 +1,15 @@
+using JetBrains.Annotations;
 using Unity.VisualScripting;
 using UnityEditor.TerrainTools;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.UI;
+using TMPro;
 
 public class CityUI : MonoBehaviour
 {
+    [Header("instanceScreens")]
     public GameObject[] SectionScreens;
     public GameObject[] EconomyScreens;
     public GameObject SelectionInstPoint;
@@ -46,6 +51,19 @@ public class CityUI : MonoBehaviour
     public bool IsPlaying;
     public int PlaySpeed = 1;
 
+    [Header("City info")]
+    public Slider HousingDemandSlide;
+    public Slider ShopsDemandSlide;
+    public Slider IndustryDemandSlide;
+
+    public TMP_Text TimeText;
+    public TMP_Text CityName;
+    public TMP_Text MilestoneText;
+
+    public TMP_Text Populationtext;
+    public TMP_Text Moneytext;
+
+    public GameObject[] HappyMeter;
 
     [Header("Mouse")]
     public Vector2 MousePos;
@@ -69,6 +87,8 @@ public class CityUI : MonoBehaviour
         {
             PhantomBuild();
         }
+
+        UpdateScreenUI();
     }
 
     #region Inputs
@@ -190,6 +210,7 @@ public class CityUI : MonoBehaviour
         Instantiate(EconomyScreens[ScreenClicked], EconomyInstPoint.transform);
     }
     #endregion
+    #region Building
     public void BuildingSelection(GameObject GO)
     {
         BuildingActive = true;
@@ -285,4 +306,58 @@ public class CityUI : MonoBehaviour
 
         Interact = false;
     }
+    #endregion
+    #region
+    public void UpdateScreenUI()
+    {
+        HousingDemandSlide.value = CityManager.DemandForHouses;
+        ShopsDemandSlide.value = CityManager.DemandForStores;
+        IndustryDemandSlide.value = CityManager.DemandForIndustry;
+
+        if (CityManager.IsPlaying)
+        {
+            TimeText.text = "x" + CityManager.PlaySpeed;
+        }
+        else
+        {
+            TimeText.text = "||";
+        }
+
+        MilestoneText.text = CityManager.MilestoneName;
+        CityName.text = CityManager.CityName;
+
+        Populationtext.text = CityManager.Population.ToString();
+        Moneytext.text = CityManager.Money.ToString();
+
+        #region Happyness Scale
+        foreach (GameObject item in HappyMeter)
+        {
+            item.GetComponent<Image>().color = new Color(0.990566f, 0.6318622f, 0.2382965f);
+        }
+        if (CityManager.MaxHappiness != 0)
+        {
+            if (CityManager.MaxHappiness / CityManager.Happiness < 20)
+            {
+                HappyMeter[0].GetComponent<Image>().color = new Color(0, 1, 0);
+            }
+            else if (CityManager.MaxHappiness / CityManager.Happiness >= 20 && CityManager.MaxHappiness / CityManager.Happiness < 40)
+            {
+                HappyMeter[0].GetComponent<Image>().color = new Color(0, 1, 0);
+            }
+            else if (CityManager.MaxHappiness / CityManager.Happiness >= 40 && CityManager.MaxHappiness / CityManager.Happiness < 60)
+            {
+                HappyMeter[0].GetComponent<Image>().color = new Color(0, 1, 0);
+            }
+            else if (CityManager.MaxHappiness / CityManager.Happiness >= 60 && CityManager.MaxHappiness / CityManager.Happiness < 80)
+            {
+                HappyMeter[0].GetComponent<Image>().color = new Color(0, 1, 0);
+            }
+            else if (CityManager.MaxHappiness / CityManager.Happiness >= 80)
+            {
+                HappyMeter[0].GetComponent<Image>().color = new Color(0, 1, 0);
+            }
+        }
+        #endregion
+    }
+    #endregion
 }
