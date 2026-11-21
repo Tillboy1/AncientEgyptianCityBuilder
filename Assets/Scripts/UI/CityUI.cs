@@ -57,6 +57,7 @@ public class CityUI : MonoBehaviour
     public Slider IndustryDemandSlide;
 
     public TMP_Text TimeText;
+    public TMP_Text CurrentTimeText;
     public TMP_Text CityName;
     public TMP_Text MilestoneText;
 
@@ -358,6 +359,12 @@ public class CityUI : MonoBehaviour
             }
         }
         #endregion
+        #region Time
+        int Hours = Mathf.FloorToInt(CityManager.CurrentTimeOfDay / 60);
+        int minutes = Mathf.FloorToInt(CityManager.CurrentTimeOfDay % 60);
+        CurrentTimeText.text = string.Format("{0:00}:{1:00}", Hours, minutes);
+        #endregion
     }
+
     #endregion
 }
