@@ -4,8 +4,8 @@ using UnityEngine;
 public class ProfitableLocation : BaseBuilding
 {
     [Header("Production")]
-    public int GoodsSellPrice;
-    public float GoodsSellPerHour;
+    public int GoodsSellPricemin, GoodsSellPrice, GoodsSellPriceMax;
+    public float GoodsSoldPerHour;
     public int PeopleNeedded;
 
     [Header("Buisness")]
@@ -42,11 +42,11 @@ public class ProfitableLocation : BaseBuilding
         //Income per hour
         if(PeopleCurrent == PeopleNeedded)
         {
-            IncomeHolder = GoodsSellPrice * GoodsSellPerHour;
+            IncomeHolder = GoodsSellPrice * GoodsSoldPerHour;
         }
         else
         {
-            IncomeHolder = GoodsSellPrice * (GoodsSellPerHour * (PeopleCurrent / PeopleNeedded));
+            IncomeHolder = GoodsSellPrice * (GoodsSoldPerHour * (PeopleCurrent / PeopleNeedded));
         }
 
         //Chance of Death

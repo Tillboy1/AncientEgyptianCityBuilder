@@ -7,6 +7,7 @@ public class CityManager : MonoBehaviour
     [Header("Basics")]
     public string CityName;
     public int Population;
+    public int MaxPopulation;
     public int Money;
     public int Happiness;
     public int MaxHappiness;
