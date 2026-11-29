@@ -51,6 +51,10 @@ public class CityUI : MonoBehaviour
     public bool IsPlaying;
     public int PlaySpeed = 1;
 
+    [Header("ToolTip")]
+    public GameObject ToolTipIns;
+    public Vector2 Ofset;
+
     [Header("City info")]
     public Slider HousingDemandSlide;
     public Slider ShopsDemandSlide;
@@ -90,6 +94,8 @@ public class CityUI : MonoBehaviour
         }
 
         UpdateScreenUI();
+
+        ToolTip();
     }
 
     #region Inputs
@@ -537,7 +543,7 @@ public class CityUI : MonoBehaviour
 
         Interact = false;
     }
-    #endregion
+    #endregion UI
     #region
     public void UpdateScreenUI()
     {
@@ -594,6 +600,30 @@ public class CityUI : MonoBehaviour
         int minutes = Mathf.FloorToInt(CityManager.CurrentTimeOfDay % 60);
         CurrentTimeText.text = string.Format("{0:00}:{1:00}", Hours, minutes);
         #endregion
+    }
+
+    public void ToolTip()
+    {
+        ToolTipIns.transform.position = MousePos + Ofset;
+    }
+
+    public void ShowToolTip(int Type, Vector2 Ofset)
+    {
+        ToolTipIns.SetActive(true);
+
+        switch(Type)
+        {
+            case 0:
+                //Money
+
+                break;
+            case 1:
+                break;
+        }
+    }
+    public void HideToolTip()
+    {
+        ToolTipIns.SetActive(false);
     }
 
     #endregion

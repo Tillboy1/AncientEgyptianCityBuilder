@@ -80,12 +80,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c4279c73229f4746b9f47c26b49b9d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HouseLocaton
+  BuildingID: 0
   PeopleMax: 12
   PeopleCurrent: 0
   CartsMax: 0
   CartsCurrent: 0
+  InBuildMode: 0
+  BuildIsClear: 1
+  Ground: {fileID: 0}
   happynessScrore: 0
+  MorgagePricePerDay: 2
   CostOfUpKeep: 1
+  HadFirstPop: 0
+  DayOfPopIncrease: 0
 --- !u!65 &2076152854679753230
 BoxCollider:
   m_ObjectHideFlags: 0

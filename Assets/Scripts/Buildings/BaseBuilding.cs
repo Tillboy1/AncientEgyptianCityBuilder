@@ -16,6 +16,7 @@ public class BaseBuilding : MonoBehaviour
     [Header("Happyness")]
     public int happynessScrore;
 
+    public int MorgagePricePerDay;
     public int CostOfUpKeep;
 
     public void OnCollisionEnter(Collision collision)

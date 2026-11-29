@@ -13,11 +13,14 @@ public class CityManager : MonoBehaviour
     public int MaxHappiness;
 
     public int Profit;
+    public int Income;
     public int Expendatures;
 
     [Header("Data")]
     public List<HouseLocaton> HouseLocatons = new List<HouseLocaton>();
     public List<ProfitableLocation> profitableLocations = new List<ProfitableLocation>();
+
+    public int DaysPlayed;
 
     [Header("Playspeed")]
     public bool IsPlaying;
@@ -93,6 +96,7 @@ public class CityManager : MonoBehaviour
         if(Hours == 6 && minutes == 0 && !WorkStarted)
         {
             WorkStarted = true;
+            DaysPlayed++;
 
             Debug.Log("new working day");
             for (int i = 0; i < profitableLocations.Count; i++)
@@ -120,7 +124,69 @@ public class CityManager : MonoBehaviour
             {
                 profitableLocations[i].EndWorkDay();
             }
+            BuildingMargines();
         }
+
+        //Checking houses for increase
+        if(Hours > 6 || Hours <= 1)
+        {
+            for (int i = 0; i < HouseLocatons.Count; i++)
+            {
+                //People moving in
+                if (HouseLocatons[i].PeopleCurrent == 0)
+                {
+                    int temp = Random.Range(0, 10);
+                    if (temp == 5)
+                    {
+                        HouseLocatons[i].PeopleCurrent = Random.Range(0, HouseLocatons[i].PeopleMax);
+                    }
+                }
+                //People having children
+                if (HouseLocatons[i].PeopleCurrent < HouseLocatons[i].PeopleMax && HouseLocatons[i].PeopleCurrent >= 2 && (HouseLocatons[i].DayOfPopIncrease <= DaysPlayed + 5 || HouseLocatons[i].HadFirstPop))
+                {
+                    HouseLocatons[i].DayOfPopIncrease = DaysPlayed;
+                    HouseLocatons[i].PeopleCurrent++;
+                    HouseLocatons[i].HadFirstPop = true;
+                    Population++;
+                }
+            }
+        }
+    }
+
+    //MorgagePricePerDay;
+    //CostOfUpKeep;
+
+    //Profit;
+    //Expendatures;
+
+    public void BuildingMargines()
+    {
+        Income = 0;
+        Expendatures = 0;
+
+        //Profit PerBuilding
+        for (int i = 0; i < HouseLocatons.Count; i++)
+        {
+            Income += HouseLocatons[i].MorgagePricePerDay;
+        }
+        for (int i = 0; i < profitableLocations.Count; i++)
+        {
+            Income += profitableLocations[i].MorgagePricePerDay;
+            Income += profitableLocations[i].RetailCost;
+        }
+
+        //upkeep
+        for (int i = 0; i < HouseLocatons.Count; i++)
+        {
+            Expendatures += HouseLocatons[i].CostOfUpKeep;
+        }
+        for (int i = 0; i < profitableLocations.Count; i++)
+        {
+            Expendatures += profitableLocations[i].CostOfUpKeep;
+        }
+
+        Profit = Income - Expendatures;
+        Debug.Log("£" + Profit + "was made by the city just today");
     }
 
     public void PlayPause()

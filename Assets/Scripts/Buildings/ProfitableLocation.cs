@@ -15,6 +15,8 @@ public class ProfitableLocation : BaseBuilding
     public int WageperWorker;
     public int LocationBalance;
 
+    public int RetailCost;
+
     [Header("DeathChance")]
     public int ChanceOfDeath;
     public int ChanceToStopOnDeath;
