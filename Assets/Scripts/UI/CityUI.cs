@@ -53,6 +53,7 @@ public class CityUI : MonoBehaviour
 
     [Header("ToolTip")]
     public GameObject ToolTipIns;
+    public int ActiveTipScreen;
     public Vector2 Ofset;
 
     [Header("City info")]
@@ -94,8 +95,12 @@ public class CityUI : MonoBehaviour
         }
 
         UpdateScreenUI();
-
         ToolTip();
+
+        if (ToolTipIns.activeSelf)
+        {
+            ActiveTooltip();
+        }
     }
 
     #region Inputs
@@ -108,8 +113,6 @@ public class CityUI : MonoBehaviour
     {
         if (context.performed)
         {
-            Debug.Log("LeftClicked");
-
             Interact = true;
         }
     }
@@ -250,7 +253,8 @@ public class CityUI : MonoBehaviour
 
                         int popmaxincrease = Random.Range(6, 12);
                         HouseInfo.PeopleMax = popmaxincrease;
-                        CityManager.MaxPopulation =+ popmaxincrease;
+                        CityManager.MaxPopulation = CityManager.MaxPopulation + popmaxincrease;
+                        Debug.Log("max increased to " + CityManager.MaxPopulation);
                     }
                     else if (BuildHolder.GetComponent<ProfitableLocation>())
                     {
@@ -611,13 +615,28 @@ public class CityUI : MonoBehaviour
     {
         ToolTipIns.SetActive(true);
 
-        switch(Type)
+        ActiveTipScreen = Type;
+
+        switch (Type)
         {
             case 0:
                 //Money
-
                 break;
             case 1:
+                break;
+        }
+    }
+    public void ActiveTooltip()
+    {
+        switch(ActiveTipScreen)
+        {
+            case 0:
+                if (CityManager.Profit >= 0)
+                {
+                    ToolTipIns.transform.GetChild(0).GetChild(0).GetComponent<TMP_Text>().text = "+£" + CityManager.Profit.ToString();
+                }
+                else if (CityManager.Profit <= -1)
+                    ToolTipIns.transform.GetChild(0).GetChild(0).GetComponent<TMP_Text>().text = "-£" + CityManager.Profit.ToString();
                 break;
         }
     }
