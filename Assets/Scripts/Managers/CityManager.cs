@@ -7,6 +7,7 @@ public class CityManager : MonoBehaviour
     [Header("Basics")]
     public string CityName;
     public int Population;
+    public List<NPC> People;
     public int WorkingPopulation;
     public int MaxPopulation;
     public int Money;
@@ -22,6 +23,7 @@ public class CityManager : MonoBehaviour
     public List<ProfitableLocation> profitableLocations = new List<ProfitableLocation>();
 
     public int DaysPlayed;
+    public GameObject Peopleintpoint;
 
     [Header("Playspeed")]
     public bool IsPlaying;
