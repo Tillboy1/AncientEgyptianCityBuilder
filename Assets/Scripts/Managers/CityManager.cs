@@ -7,6 +7,7 @@ public class CityManager : MonoBehaviour
     [Header("Basics")]
     public string CityName;
     public int Population;
+    public int WorkingPopulation;
     public int MaxPopulation;
     public int Money;
     public int Happiness;
@@ -127,7 +128,7 @@ public class CityManager : MonoBehaviour
             BuildingMargines();
         }
 
-        //Checking houses for increase
+        //Checking houses for populcation increase
         if(Hours >= 6 || Hours <= 1)
         {
             for (int i = 0; i < HouseLocatons.Count; i++)
@@ -136,10 +137,8 @@ public class CityManager : MonoBehaviour
                 if (HouseLocatons[i].PeopleCurrent == 0)
                 {
                     int temp = Random.Range(0, 1000);
-                    Debug.Log(temp + " is temp and Current hour is " + Hours);
                     if (temp == 99)
                     {
-                        Debug.Log("got to temp");
                         HouseLocatons[i].PeopleCurrent = Random.Range(0, HouseLocatons[i].PeopleMax);
                     }
                 }

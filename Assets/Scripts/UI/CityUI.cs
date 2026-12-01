@@ -126,7 +126,6 @@ public class CityUI : MonoBehaviour
             }
             else if (SubScreenOpen)
             {
-                Debug.Log(1);
                 if (InfoScreenOpen)
                 {
                     infoButton.SetActive(true);
@@ -141,20 +140,17 @@ public class CityUI : MonoBehaviour
             }
             else if (InfoScreenOpen)
             {
-                Debug.Log(2);
                 infoButton.SetActive(true);
                 InfoScreen.SetActive(false);
                 InfoScreenOpen = false;
             }
             else if (PrimaryMenuOpen)
             {
-                Debug.Log(3);
                 PrimaryMenu.gameObject.SetActive(false);
                 PrimaryMenuOpen = false;
             }
             else
             {
-                Debug.Log(4);
                 PrimaryMenu.gameObject.SetActive(true);
                 PrimaryMenuOpen = true;
             }
@@ -548,7 +544,7 @@ public class CityUI : MonoBehaviour
         Interact = false;
     }
     #endregion UI
-    #region
+    #region UI
     public void UpdateScreenUI()
     {
         HousingDemandSlide.value = CityManager.DemandForHouses;
@@ -568,7 +564,7 @@ public class CityUI : MonoBehaviour
         CityName.text = CityManager.CityName;
 
         Populationtext.text = CityManager.Population.ToString();
-        Moneytext.text = CityManager.Money.ToString();
+        Moneytext.text = "£" + CityManager.Money.ToString();
 
         #region Happyness Scale
         foreach (GameObject item in HappyMeter)
