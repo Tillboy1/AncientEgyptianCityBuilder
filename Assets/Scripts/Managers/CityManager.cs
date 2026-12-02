@@ -8,7 +8,6 @@ public class CityManager : MonoBehaviour
     public string CityName;
     public int Population;
     public List<NPC> People;
-    public int WorkingPopulation;
     public int MaxPopulation;
     public int Money;
     public int Happiness;
@@ -21,6 +20,11 @@ public class CityManager : MonoBehaviour
     [Header("Data")]
     public List<HouseLocaton> HouseLocatons = new List<HouseLocaton>();
     public List<ProfitableLocation> profitableLocations = new List<ProfitableLocation>();
+
+    public int JobsAvalible;
+    public int jobsMax;
+    public int WorkingPopulation;
+    public int peopleWantingwork;
 
     public int DaysPlayed;
     public GameObject Peopleintpoint;
@@ -82,6 +86,7 @@ public class CityManager : MonoBehaviour
     {
         CurrentTimeOfDay += (2 * PlaySpeed) * Time.deltaTime;
 
+        //Time Of Day
         int Hours = Mathf.FloorToInt(CurrentTimeOfDay / 60);
         int minutes = Mathf.FloorToInt(CurrentTimeOfDay % 60);
 
@@ -91,10 +96,8 @@ public class CityManager : MonoBehaviour
             Hours = 0;
             minutes = 0;
         }
-
-
-
         SkyLight.transform.rotation = Quaternion.Euler(360 * (CurrentTimeOfDay / lengthofDay) - 90, 0, 0);
+
         //Working
         if(Hours == 6 && minutes == 0 && !WorkStarted)
         {
@@ -141,7 +144,21 @@ public class CityManager : MonoBehaviour
                     int temp = Random.Range(0, 1000);
                     if (temp == 99)
                     {
-                        HouseLocatons[i].PeopleCurrent = Random.Range(0, HouseLocatons[i].PeopleMax);
+                        int temp2 = Random.Range(0, HouseLocatons[i].PeopleMax);
+                        HouseLocatons[i].PeopleCurrent = HouseLocatons[i].PeopleCurrent + temp2;
+                        peopleWantingwork += temp2;
+                        Population += temp2;
+                    }
+                }
+                // Solo Found match
+                if(HouseLocatons[i].PeopleCurrent == 1)
+                {
+                    int temp = Random.Range(0, 10000);
+                    if(temp == 98)
+                    {
+                        HouseLocatons[i].PeopleCurrent++;
+                        Population++;
+                        peopleWantingwork++;
                     }
                 }
                 //People having children
@@ -151,7 +168,33 @@ public class CityManager : MonoBehaviour
                     HouseLocatons[i].PeopleCurrent++;
                     HouseLocatons[i].HadFirstPop = true;
                     Population++;
+                    peopleWantingwork++;
                 }
+
+                //fining out how many oppenings there are
+                Debug.Log(JobsAvalible - WorkingPopulation + "> 0 && " + peopleWantingwork + " > 0");
+
+                if(((JobsAvalible) > 0) && (peopleWantingwork > 0))
+                {
+                    //Giving people jobs
+                    for (int J = 0; J < JobsAvalible; J++)
+                    {
+                        peopleWantingwork--;
+                        WorkingPopulation++;
+                        JobsAvalible--;
+
+                        // setting the working population to there locations
+                        for (int H = 0; H < profitableLocations.Count; H++)
+                        {
+                            if (profitableLocations[H].PeopleCurrent < profitableLocations[H].PeopleMax)
+                            {
+                                profitableLocations[H].PeopleCurrent++;
+                                return;
+                            }
+                        }
+                    }
+                }
+
             }
         }
     }
@@ -186,7 +229,7 @@ public class CityManager : MonoBehaviour
         Money += Profit;
         Debug.Log("£" + Profit + " was made by the city just today");
     }
-
+    #region TimeControls
     public void PlayPause()
     {
         if (IsPlaying)
@@ -198,7 +241,6 @@ public class CityManager : MonoBehaviour
             IsPlaying = true;
         }
     }
-
     public void PlaySpeedincrease()
     {
         if (PlaySpeed >= 3)
@@ -220,4 +262,5 @@ public class CityManager : MonoBehaviour
     {
         PlaySpeed = number;
     }
+    #endregion
 }

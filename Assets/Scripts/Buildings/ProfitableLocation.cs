@@ -1,4 +1,5 @@
 using JetBrains.Annotations;
+using Unity.Multiplayer.PlayMode;
 using UnityEngine;
 
 public class ProfitableLocation : BaseBuilding
@@ -38,11 +39,12 @@ public class ProfitableLocation : BaseBuilding
     {
         TotalWorkedHours++;
 
-        int cod =Random.Range(0, 100);
-        int ctsod = Random.Range(0, 100);
+        int cod =Random.Range(0, 175000); //Chance of Death
+        int ctsod = Random.Range(0, 100); // Chance to stop on death
 
+        GoodsSellPrice = Random.Range(GoodsSellPricemin, GoodsSellPriceMax);
         //Income per hour
-        if(PeopleCurrent == PeopleNeedded)
+        if (PeopleCurrent == PeopleNeedded)
         {
             IncomeHolder = GoodsSellPrice * GoodsSoldPerHour;
         }
@@ -52,7 +54,7 @@ public class ProfitableLocation : BaseBuilding
         }
 
         //Chance of Death
-        if (cod <= ChanceOfDeath)
+        if (cod <= ChanceOfDeath && PeopleCurrent > 0)
         {
             PeopleCurrent--;
             if(ctsod <= ChanceToStopOnDeath)

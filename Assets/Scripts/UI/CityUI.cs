@@ -239,6 +239,8 @@ public class CityUI : MonoBehaviour
                 if (SelectedBuilding != null)
                 {
                     GameObject BuildHolder = Instantiate(SelectedBuilding, LastPhantomPos, Quaternion.Euler(-90, PhantomRotation, 0), WorldObj.transform);
+                    BuildHolder.GetComponent<BaseBuilding>().Manager = CityManager;
+
 
                     if (BuildHolder.GetComponent<HouseLocaton>())
                     {
@@ -250,7 +252,6 @@ public class CityUI : MonoBehaviour
                         int popmaxincrease = Random.Range(6, 12);
                         HouseInfo.PeopleMax = popmaxincrease;
                         CityManager.MaxPopulation = CityManager.MaxPopulation + popmaxincrease;
-                        Debug.Log("max increased to " + CityManager.MaxPopulation);
                     }
                     else if (BuildHolder.GetComponent<ProfitableLocation>())
                     {
@@ -269,7 +270,6 @@ public class CityUI : MonoBehaviour
                                     SHB.GoodsSellPriceMax = 7;
                                     SHB.GoodsSoldPerHour = 8;
 
-                                    SHB.PeopleMax = 20;
                                     SHB.PeopleNeedded = 7;
                                     SHB.WageperWorker = 1;
                                     SHB.ChanceOfDeath = 0;
@@ -280,7 +280,6 @@ public class CityUI : MonoBehaviour
                                     SHB.GoodsSellPriceMax = 8;
                                     SHB.GoodsSoldPerHour = 23;
 
-                                    SHB.PeopleMax = 6;
                                     SHB.PeopleNeedded = 5;
                                     SHB.WageperWorker = 1;
                                     SHB.ChanceOfDeath = 33;
@@ -292,7 +291,6 @@ public class CityUI : MonoBehaviour
                                     SHB.GoodsSellPriceMax = 12;
                                     SHB.GoodsSoldPerHour = 3;
 
-                                    SHB.PeopleMax = 7;
                                     SHB.PeopleNeedded = 3;
                                     SHB.WageperWorker = 1;
                                     SHB.ChanceOfDeath = 0;
@@ -304,7 +302,6 @@ public class CityUI : MonoBehaviour
                                     SHB.GoodsSellPriceMax = 20;
                                     SHB.GoodsSoldPerHour = 3;
 
-                                    SHB.PeopleMax = 12;
                                     SHB.PeopleNeedded = 4;
                                     SHB.WageperWorker = 1;
                                     SHB.ChanceOfDeath = 0;
@@ -316,7 +313,6 @@ public class CityUI : MonoBehaviour
                                     SHB.GoodsSellPriceMax = 4;
                                     SHB.GoodsSoldPerHour = 12;
 
-                                    SHB.PeopleMax = 8;
                                     SHB.PeopleNeedded = 2;
                                     SHB.WageperWorker = 1;
                                     SHB.ChanceOfDeath = 0;
@@ -328,13 +324,15 @@ public class CityUI : MonoBehaviour
                                     SHB.GoodsSellPriceMax = 5;
                                     SHB.GoodsSoldPerHour = 10;
 
-                                    SHB.PeopleMax = 3;
                                     SHB.PeopleNeedded = 1;
                                     SHB.WageperWorker = 1;
                                     SHB.ChanceOfDeath = 15;
                                     SHB.ChanceToStopOnDeath = 0;
                                     break;
                             }
+
+                            CityManager.jobsMax += SHB.PeopleMax;
+                            CityManager.JobsAvalible += SHB.PeopleMax;
                         }
                         else if (BuildHolder.GetComponent<IndustialLocation>())
                         {
@@ -469,6 +467,7 @@ public class CityUI : MonoBehaviour
                         {
                             Debug.Log("Missing Extra building locations");
                         }
+
                     }
                 }
                 else

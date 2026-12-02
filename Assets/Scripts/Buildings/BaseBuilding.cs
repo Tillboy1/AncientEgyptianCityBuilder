@@ -4,6 +4,7 @@ using System.Collections.Generic;
 public class BaseBuilding : MonoBehaviour
 {
     public int BuildingID;
+    public CityManager Manager;
 
     public int PeopleMax;
     public int PeopleCurrent;

@@ -3526,7 +3526,6 @@ MonoBehaviour:
   Population: 0
   People:
   - {fileID: 64474519}
-  WorkingPopulation: 0
   MaxPopulation: 0
   Money: 2000
   Happiness: 0
@@ -3536,6 +3535,10 @@ MonoBehaviour:
   Expendatures: 0
   HouseLocatons: []
   profitableLocations: []
+  JobsAvalible: 0
+  jobsMax: 0
+  WorkingPopulation: 0
+  peopleWantingwork: 0
   DaysPlayed: 0
   Peopleintpoint: {fileID: 0}
   IsPlaying: 0
