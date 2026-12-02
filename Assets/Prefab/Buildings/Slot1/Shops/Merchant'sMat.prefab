@@ -109,6 +109,7 @@ MonoBehaviour:
   PeopleCurrent: 0
   CartsMax: 0
   CartsCurrent: 0
+  CostToBuild: 25
   InBuildMode: 0
   BuildIsClear: 1
   Ground: {fileID: 0}

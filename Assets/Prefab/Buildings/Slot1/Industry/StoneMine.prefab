@@ -104,18 +104,33 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   BuildingID: 0
-  PeopleMax: 20
+  Manager: {fileID: 0}
+  PeopleMax: 25
   PeopleCurrent: 0
   CartsMax: 2
   CartsCurrent: 0
+  CostToBuild: 200
   InBuildMode: 0
   BuildIsClear: 1
   Ground: {fileID: 0}
   happynessScrore: 0
+  MorgagePricePerDay: 0
   CostOfUpKeep: 0
-  GoodsToCreate: 8
+  GoodsSellPricemin: 0
   GoodsSellPrice: 35
+  GoodsSellPriceMax: 0
+  GoodsSoldPerHour: 0
+  PeopleNeedded: 5
   Profitmargines: 0
   Income: 0
   Costs: 0
   WageperWorker: 4
+  LocationBalance: 0
+  RetailCost: 0
+  ChanceOfDeath: 0
+  ChanceToStopOnDeath: 0
+  BuildingActive: 0
+  TotalWorkedHours: 0
+  TotalActiveHours: 0
+  IncomeHolder: 0
+  GoodsToCreate: 8

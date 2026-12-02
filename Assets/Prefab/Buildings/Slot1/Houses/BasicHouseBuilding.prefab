@@ -81,10 +81,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HouseLocaton
   BuildingID: 0
+  Manager: {fileID: 0}
   PeopleMax: 12
   PeopleCurrent: 0
   CartsMax: 0
   CartsCurrent: 0
+  CostToBuild: 100
   InBuildMode: 0
   BuildIsClear: 1
   Ground: {fileID: 0}

@@ -133,7 +133,7 @@ public class CityManager : MonoBehaviour
             BuildingMargines();
         }
 
-        //Checking houses for populcation increase
+        //Checking houses for populcation increase and jobs
         if(Hours >= 6 || Hours <= 1)
         {
             for (int i = 0; i < HouseLocatons.Count; i++)
@@ -172,7 +172,6 @@ public class CityManager : MonoBehaviour
                 }
 
                 //fining out how many oppenings there are
-                Debug.Log(JobsAvalible - WorkingPopulation + "> 0 && " + peopleWantingwork + " > 0");
 
                 if(((JobsAvalible) > 0) && (peopleWantingwork > 0))
                 {
@@ -261,6 +260,7 @@ public class CityManager : MonoBehaviour
     public void SpeedSet(int number)
     {
         PlaySpeed = number;
+        IsPlaying = true;
     }
     #endregion
 }

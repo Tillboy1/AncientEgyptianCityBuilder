@@ -11,6 +11,8 @@ public class BaseBuilding : MonoBehaviour
     public int CartsMax;
     public int CartsCurrent;
 
+    [Header("Building")]
+    public int CostToBuild;
     public bool InBuildMode;
     public bool BuildIsClear = true;
     public GameObject Ground;
