@@ -57,6 +57,8 @@ public class ProfitableLocation : BaseBuilding
         if (cod <= ChanceOfDeath && PeopleCurrent > 0)
         {
             PeopleCurrent--;
+
+
             if(ctsod <= ChanceToStopOnDeath)
             {
                 TotalActiveHours++;

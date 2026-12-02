@@ -105,7 +105,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopLocation
   BuildingID: 0
   Manager: {fileID: 0}
-  PeopleMax: 2
+  PeopleMax: 3
   PeopleCurrent: 0
   CartsMax: 0
   CartsCurrent: 0
