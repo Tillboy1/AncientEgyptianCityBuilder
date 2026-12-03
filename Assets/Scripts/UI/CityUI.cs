@@ -161,6 +161,10 @@ public class CityUI : MonoBehaviour
                 InfoScreen.SetActive(false);
                 InfoScreenOpen = false;
             }
+            else if (PrimaryMenuOpen && PrimaryMenu.transform.GetChild(0).GetComponent<MenuUI>().OptionsIsOpen)
+            {
+                PrimaryMenu.transform.GetChild(0).GetComponent<MenuUI>().CloseOptions();
+            }
             else if (PrimaryMenuOpen)
             {
                 PrimaryMenu.gameObject.SetActive(false);
