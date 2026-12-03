@@ -2018,6 +2018,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 4d5599ca-dab1-4106-9a9a-b3dd057f1d83
     m_ActionName: 'Player/QA3[/Keyboard/3]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1325042118}
+        m_TargetAssemblyTypeName: CityUI, Assembly-CSharp
+        m_MethodName: RightClick
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 8a662104-7e16-4fbd-a34f-1fa439e5ba9b
+    m_ActionName: 'Player/RightClick[/Mouse/rightButton]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: Player
@@ -3527,7 +3543,7 @@ MonoBehaviour:
   People:
   - {fileID: 64474519}
   MaxPopulation: 0
-  Money: 2000
+  Money: 1500
   Happiness: 0
   MaxHappiness: 0
   Profit: 0
@@ -3542,7 +3558,7 @@ MonoBehaviour:
   DaysPlayed: 0
   Peopleintpoint: {fileID: 0}
   IsPlaying: 0
-  PlaySpeed: 1
+  PlaySpeed: 35
   CurrentTimeOfDay: 300
   lengthofDay: 1440
   WorkStarted: 0
@@ -3567,6 +3583,8 @@ MonoBehaviour:
   HousesAvalable: 0
   StoresAvalable: 0
   IndustryAvalable: 0
+  SalesTaxShops: 95
+  SalesTaxIndustry: 90
 --- !u!1 &686242277
 GameObject:
   m_ObjectHideFlags: 0

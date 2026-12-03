@@ -114,13 +114,14 @@ MonoBehaviour:
   BuildIsClear: 1
   Ground: {fileID: 0}
   happynessScrore: 0
-  MorgagePricePerDay: 0
-  CostOfUpKeep: 0
+  MorgagePricePerDay: 100
+  CostOfUpKeep: 25
   GoodsSellPricemin: 0
-  GoodsSellPrice: 35
+  GoodsSellPrice: 0
   GoodsSellPriceMax: 0
   GoodsSoldPerHour: 0
   PeopleNeedded: 5
+  RandomSelection: 0
   Profitmargines: 0
   Income: 0
   Costs: 0

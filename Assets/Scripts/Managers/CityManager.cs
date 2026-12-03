@@ -69,6 +69,12 @@ public class CityManager : MonoBehaviour
     public int StoresAvalable;
     public int IndustryAvalable;
 
+    [Header("Taxes")]
+    [Tooltip("percentage of how much the store keeps")]
+    public float SalesTaxShops;
+    [Tooltip("percentage of how much the buisness keeps")]
+    public float SalesTaxIndustry;
+
     void Start()
     {
         SkyLight.transform.rotation = Quaternion.Euler(360 * (CurrentTimeOfDay / lengthofDay) - 90, 0, 0);
@@ -206,12 +212,18 @@ public class CityManager : MonoBehaviour
         //Profit PerBuilding
         for (int i = 0; i < HouseLocatons.Count; i++)
         {
-            Income += HouseLocatons[i].MorgagePricePerDay;
+            if(HouseLocatons[i].PeopleCurrent > 0)
+            {
+                Income += HouseLocatons[i].MorgagePricePerDay;
+            }
         }
         for (int i = 0; i < profitableLocations.Count; i++)
         {
-            Income += profitableLocations[i].MorgagePricePerDay;
-            Income += profitableLocations[i].RetailCost;
+            if (profitableLocations[i].PeopleCurrent > 0)
+            {
+                Income += profitableLocations[i].MorgagePricePerDay;
+                Income += profitableLocations[i].RetailCost;          // this is taxes on sold items
+            }
         }
 
         //upkeep

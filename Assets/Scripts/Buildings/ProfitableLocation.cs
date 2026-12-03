@@ -1,4 +1,5 @@
 using JetBrains.Annotations;
+using NUnit.Framework.Constraints;
 using Unity.Multiplayer.PlayMode;
 using UnityEngine;
 
@@ -8,6 +9,7 @@ public class ProfitableLocation : BaseBuilding
     public int GoodsSellPricemin, GoodsSellPrice, GoodsSellPriceMax;
     public float GoodsSoldPerHour;
     public int PeopleNeedded;
+    public bool RandomSelection = false;
 
     [Header("Buisness")]
     public int Profitmargines;
@@ -73,15 +75,17 @@ public class ProfitableLocation : BaseBuilding
         Costs += PeopleCurrent * WageperWorker;
     }
 
-    public void EndWorkDay()
+    public virtual void EndWorkDay()
     {
-        // sees the profit margines
-        Income += Mathf.FloorToInt(IncomeHolder);
+        // income is in inherited items for custom taxes
 
         //building cost
         Costs += CostOfUpKeep;
+        RetailCost = (int)IncomeHolder - Income;
 
         Profitmargines = Income - Costs;
         LocationBalance += Profitmargines;
+        Debug.Log("with a total of " + TotalActiveHours + " Active hours, a total of " + IncomeHolder + " was made, with a item sold at " +  GoodsSellPrice + ", as often as " + (GoodsSoldPerHour * (PeopleCurrent / PeopleNeedded)));
+        Debug.Log("we made a profit of " + Profitmargines + " to make a balence of " + LocationBalance + "with a income of " + Income + " and Cost of " + Costs + " with taxes of " + RetailCost);
     }
 }

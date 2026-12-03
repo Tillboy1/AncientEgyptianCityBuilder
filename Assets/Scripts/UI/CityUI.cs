@@ -282,73 +282,13 @@ public class CityUI : MonoBehaviour
                                 ShopLocation SHB = BuildHolder.GetComponent<ShopLocation>();
                                 int Randomnum = Random.Range(0, 5);
 
-                                switch (Randomnum)
+                                if (SHB.RandomSelection)
                                 {
-                                    case 0:
-                                        SHB.GoodsToSell = Shoptype.Food;
-                                        SHB.GoodsSellPricemin = 4;
-                                        SHB.GoodsSellPriceMax = 7;
-                                        SHB.GoodsSoldPerHour = 8;
-
-                                        SHB.PeopleNeedded = 7;
-                                        SHB.WageperWorker = 1;
-                                        SHB.ChanceOfDeath = 0;
-                                        break;
-                                    case 1:
-                                        SHB.GoodsToSell = Shoptype.Clothes;
-                                        SHB.GoodsSellPricemin = 5;
-                                        SHB.GoodsSellPriceMax = 8;
-                                        SHB.GoodsSoldPerHour = 23;
-
-                                        SHB.PeopleNeedded = 5;
-                                        SHB.WageperWorker = 1;
-                                        SHB.ChanceOfDeath = 33;
-                                        SHB.ChanceToStopOnDeath = 2;
-                                        break;
-                                    case 2:
-                                        SHB.GoodsToSell = Shoptype.Weapons;
-                                        SHB.GoodsSellPricemin = 10;
-                                        SHB.GoodsSellPriceMax = 12;
-                                        SHB.GoodsSoldPerHour = 3;
-
-                                        SHB.PeopleNeedded = 3;
-                                        SHB.WageperWorker = 1;
-                                        SHB.ChanceOfDeath = 0;
-                                        SHB.ChanceToStopOnDeath = 0;
-                                        break;
-                                    case 3:
-                                        SHB.GoodsToSell = Shoptype.Equipment;
-                                        SHB.GoodsSellPricemin = 15;
-                                        SHB.GoodsSellPriceMax = 20;
-                                        SHB.GoodsSoldPerHour = 3;
-
-                                        SHB.PeopleNeedded = 4;
-                                        SHB.WageperWorker = 1;
-                                        SHB.ChanceOfDeath = 0;
-                                        SHB.ChanceToStopOnDeath = 0;
-                                        break;
-                                    case 4:
-                                        SHB.GoodsToSell = Shoptype.Water;
-                                        SHB.GoodsSellPricemin = 3;
-                                        SHB.GoodsSellPriceMax = 4;
-                                        SHB.GoodsSoldPerHour = 12;
-
-                                        SHB.PeopleNeedded = 2;
-                                        SHB.WageperWorker = 1;
-                                        SHB.ChanceOfDeath = 0;
-                                        SHB.ChanceToStopOnDeath = 0;
-                                        break;
-                                    case 5:
-                                        SHB.GoodsToSell = Shoptype.Fuel;
-                                        SHB.GoodsSellPricemin = 3;
-                                        SHB.GoodsSellPriceMax = 5;
-                                        SHB.GoodsSoldPerHour = 10;
-
-                                        SHB.PeopleNeedded = 1;
-                                        SHB.WageperWorker = 1;
-                                        SHB.ChanceOfDeath = 15;
-                                        SHB.ChanceToStopOnDeath = 0;
-                                        break;
+                                    SHB.SetProffesion(Randomnum);
+                                }
+                                else
+                                {
+                                    SHB.StaticType();
                                 }
 
                                 CityManager.jobsMax += SHB.PeopleMax;
@@ -356,132 +296,20 @@ public class CityUI : MonoBehaviour
                             }
                             else if (BuildHolder.GetComponent<IndustialLocation>())
                             {
-
                                 IndustialLocation IHB = BuildHolder.GetComponent<IndustialLocation>();
                                 int Randomnum = Random.Range(0, 5);
 
-                                switch (Randomnum)
+                                if (IHB.RandomSelection)
                                 {
-                                    case 0:
-                                        IHB.GoodsToCreate = Industrytype.BakedGoods;
-                                        IHB.GoodsSellPricemin = 4;
-                                        IHB.GoodsSellPriceMax = 7;
-                                        IHB.GoodsSoldPerHour = 8;
-
-                                        IHB.PeopleMax = 20;
-                                        IHB.PeopleNeedded = 7;
-                                        IHB.WageperWorker = 1;
-                                        IHB.ChanceOfDeath = 0;
-                                        break;
-                                    case 1:
-                                        IHB.GoodsToCreate = Industrytype.Clothes;
-                                        IHB.GoodsSellPricemin = 5;
-                                        IHB.GoodsSellPriceMax = 8;
-                                        IHB.GoodsSoldPerHour = 23;
-
-                                        IHB.PeopleMax = 6;
-                                        IHB.PeopleNeedded = 5;
-                                        IHB.WageperWorker = 1;
-                                        IHB.ChanceOfDeath = 33;
-                                        IHB.ChanceToStopOnDeath = 2;
-                                        break;
-                                    case 2:
-                                        IHB.GoodsToCreate = Industrytype.Weapons;
-                                        IHB.GoodsSellPricemin = 10;
-                                        IHB.GoodsSellPriceMax = 12;
-                                        IHB.GoodsSoldPerHour = 3;
-
-                                        IHB.PeopleMax = 7;
-                                        IHB.PeopleNeedded = 3;
-                                        IHB.WageperWorker = 1;
-                                        IHB.ChanceOfDeath = 0;
-                                        IHB.ChanceToStopOnDeath = 0;
-                                        break;
-                                    case 3:
-                                        IHB.GoodsToCreate = Industrytype.Equipment;
-                                        IHB.GoodsSellPricemin = 15;
-                                        IHB.GoodsSellPriceMax = 20;
-                                        IHB.GoodsSoldPerHour = 3;
-
-                                        IHB.PeopleMax = 12;
-                                        IHB.PeopleNeedded = 4;
-                                        IHB.WageperWorker = 1;
-                                        IHB.ChanceOfDeath = 0;
-                                        IHB.ChanceToStopOnDeath = 0;
-                                        break;
-                                    case 4:
-                                        IHB.GoodsToCreate = Industrytype.Water;
-                                        IHB.GoodsSellPricemin = 3;
-                                        IHB.GoodsSellPriceMax = 4;
-                                        IHB.GoodsSoldPerHour = 12;
-
-                                        IHB.PeopleMax = 8;
-                                        IHB.PeopleNeedded = 2;
-                                        IHB.WageperWorker = 1;
-                                        IHB.ChanceOfDeath = 0;
-                                        IHB.ChanceToStopOnDeath = 0;
-                                        break;
-                                    case 5:
-                                        IHB.GoodsToCreate = Industrytype.Fuel;
-                                        IHB.GoodsSellPricemin = 3;
-                                        IHB.GoodsSellPriceMax = 5;
-                                        IHB.GoodsSoldPerHour = 10;
-
-                                        IHB.PeopleMax = 3;
-                                        IHB.PeopleNeedded = 1;
-                                        IHB.WageperWorker = 1;
-                                        IHB.ChanceOfDeath = 15;
-                                        IHB.ChanceToStopOnDeath = 0;
-                                        break;
-                                    case 6:
-                                        IHB.GoodsToCreate = Industrytype.LeatherWork;
-                                        IHB.GoodsSellPricemin = 3;
-                                        IHB.GoodsSellPriceMax = 5;
-                                        IHB.GoodsSoldPerHour = 10;
-
-                                        IHB.PeopleMax = 3;
-                                        IHB.PeopleNeedded = 1;
-                                        IHB.WageperWorker = 1;
-                                        IHB.ChanceOfDeath = 15;
-                                        IHB.ChanceToStopOnDeath = 0;
-                                        break;
-                                    case 7:
-                                        IHB.GoodsToCreate = Industrytype.Mines;
-                                        IHB.GoodsSellPricemin = 3;
-                                        IHB.GoodsSellPriceMax = 5;
-                                        IHB.GoodsSoldPerHour = 10;
-
-                                        IHB.PeopleMax = 3;
-                                        IHB.PeopleNeedded = 1;
-                                        IHB.WageperWorker = 1;
-                                        IHB.ChanceOfDeath = 15;
-                                        IHB.ChanceToStopOnDeath = 0;
-                                        break;
-                                    case 8:
-                                        IHB.GoodsToCreate = Industrytype.StoneWork;
-                                        IHB.GoodsSellPricemin = 3;
-                                        IHB.GoodsSellPriceMax = 5;
-                                        IHB.GoodsSoldPerHour = 10;
-
-                                        IHB.PeopleMax = 3;
-                                        IHB.PeopleNeedded = 1;
-                                        IHB.WageperWorker = 1;
-                                        IHB.ChanceOfDeath = 15;
-                                        IHB.ChanceToStopOnDeath = 0;
-                                        break;
-                                    case 9:
-                                        IHB.GoodsToCreate = Industrytype.Agricultural;
-                                        IHB.GoodsSellPricemin = 3;
-                                        IHB.GoodsSellPriceMax = 5;
-                                        IHB.GoodsSoldPerHour = 10;
-
-                                        IHB.PeopleMax = 3;
-                                        IHB.PeopleNeedded = 1;
-                                        IHB.WageperWorker = 1;
-                                        IHB.ChanceOfDeath = 15;
-                                        IHB.ChanceToStopOnDeath = 0;
-                                        break;
+                                    IHB.SetProfession(Randomnum);
                                 }
+                                else
+                                {
+                                    IHB.StaticType();
+                                }
+
+                                CityManager.jobsMax += IHB.PeopleMax;
+                                CityManager.JobsAvalible += IHB.PeopleMax;
                             }
                             else
                             {

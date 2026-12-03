@@ -121,6 +121,7 @@ MonoBehaviour:
   GoodsSellPriceMax: 0
   GoodsSoldPerHour: 0
   PeopleNeedded: 0
+  RandomSelection: 1
   Profitmargines: 0
   Income: 0
   Costs: 0
